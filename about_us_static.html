@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Team</title>
+
+<style>
+:root{
+    --bg:#101116;
+    --panel:#1b1d25;
+    --panel2:#242733;
+    --text:#f4f4f6;
+    --muted:#a8abb8;
+    --accent:#e44b50;
+    --line:#343744;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.site-header{
+    height:76px;
+    padding:0 7vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    background:#15161d;
+}
+
+.logo{
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.logo span{color:var(--accent)}
+
+nav a{
+    color:var(--muted);
+    text-decoration:none;
+    margin-left:26px;
+    font-size:13px;
+}
+
+nav a:hover{color:var(--text)}
+
+.hero{
+    padding:58px 7vw 34px;
+    border-bottom:1px solid var(--line);
+}
+
+.eyebrow{
+    color:var(--accent);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+h1{
+    font-size:clamp(38px,6vw,68px);
+    margin:12px 0 8px;
+    letter-spacing:-2px;
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:650px;
+    line-height:1.6;
+    margin:0;
+}
+
+main{padding:36px 7vw 80px}
+
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+}
+
+.toolbar h2{
+    font-size:22px;
+    margin:0;
+}
+
+.team{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+    align-items:stretch;
+}
+
+.person{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    min-width:0;
+}
+
+/* PROFILE IMAGE */
+
+.photo-wrap{
+    height:350px;
+    background:#292c36;
+    overflow:hidden;
+    position:relative;
+}
+
+.photo-wrap > img:first-child{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* PNG SYMBOL OVERLAY */
+
+.photo-symbol{
+    position:absolute;
+    right:12px;
+    bottom:2px;
+    width:55px;
+    height:95px;
+    object-fit:contain;
+    z-index:2;
+    pointer-events:none;
+}
+
+.content{padding:18px}
+
+.field-label{
+    display:block;
+    color:var(--accent);
+    font-size:10px;
+    letter-spacing:1.7px;
+    text-transform:uppercase;
+    font-weight:700;
+    margin:0 0 8px;
+}
+
+.name{
+    font-size:19px;
+    font-weight:700;
+    margin:0 0 18px;
+}
+
+.title{
+    font-size:15px;
+    color:var(--text);
+    margin:0;
+}
+
+.work-label{margin-top:16px}
+
+.work{
+    color:var(--muted);
+    line-height:1.5;
+    margin:0;
+    white-space:pre-line;
+}
+
+footer{
+    padding:22px 7vw;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:12px;
+}
+
+@media(max-width:560px){
+    .site-header{padding:0 5vw}
+    .hero{padding-top:40px}
+    main{padding:28px 5vw 60px}
+    .photo-wrap{height:280px}
+    nav a{margin-left:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="logo">HOWLING<span>BEAST</span></div>
+    <nav>
+        <a href="https://howlingbeast.netlify.app/">Home</a>
+        <a href="#team"></a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Who we are</div>
+    <h1>Impressum</h1>
+    <p>
+        Meet the people behind the work. Get to know our team.
+        Our team first came together as fellow students at a game
+        development school. During an internship program, we had
+        the opportunity to meet, get to know each other, and discover
+        our shared passion for creating games.
+
+        What started as a group of talented individuals soon grew
+        into a close-knit team, working together to bring ideas to
+        life and create several extraordinary projects.
+    </p>
+</section>
+
+<main>
+
+<div class="toolbar">
+    <h2>Our Team</h2>
+</div>
+
+<section class="team" id="team">
+
+    <!-- ROBERT -->
+    <article class="person">
+        <div class="photo-wrap">
+            <img src="testkép.jpg" alt="Robert Konc">
+           
+        </div>
+
+        <div class="content">
+            <span class="field-label">Name</span>
+            <h3 class="name">Robert Konc</h3>
+
+            <span class="field-label">Title / Position</span>
+            <p class="title">CEO / Game Developer</p>
+
+            <span class="field-label work-label">Work &amp; Contributions</span>
+            <p class="work">Founder and Director of Howling Beast Entertainment with over 12 years of experience in game development. Experienced in virtually every aspect of game production,
+having worked with several successful companies. Also an experienced mentor, teacher and team leader, passionate about sharing knowledge and bringing creative visions to life.
+
+Projects & Contributions:
+
+ALL</p>
+        </div>
+    </article>
+
+    <!-- ROMAN -->
+    <article class="person">
+        <div class="photo-wrap">
+            <img src="román.jpg" alt="Román">
+            
+        </div>
+
+        <div class="content">
+            <span class="field-label">Name</span>
+            <h3 class="name">Román Rausch</h3>
+
+            <span class="field-label">Title / Position</span>
+            <p class="title">Video Game Level Designer</p>
+
+            <span class="field-label work-label">Work &amp; Contributions</span>
+            <p class="work">He joined our team as its second apprentice, bringing enthusiasm, curiosity,
+and a strong desire to build a future in the video game industry. He saw game development as an opportunity to discover
+a new lifestyle and pursue the creative possibilities he had always dreamed of.
+
+Projects & Contributions:
+
+- Dual Force: Level design and level building.
+
+- Under Water Base: Level design and level building.
+
+- FCB: Level design, level building, and gameplay design ideas.</p>
+        </div>
+    </article>
+	
+	<!-- ZSUZSA -->
+    <article class="person">
+        <div class="photo-wrap">
+            <img src="zsuzsi.jpg" alt="Zuzsa">
+            
+        </div>
+
+        <div class="content">
+            <span class="field-label">Name</span>
+            <h3 class="name">Zuzsanna Hornyák</h3>
+
+            <span class="field-label">Title / Position</span>
+            <p class="title">3D modelling</p>
+
+            <span class="field-label work-label">Work &amp; Contributions</span>
+            <p class="work">She joined the team as its eighth member, taking on the role of 3D Artist.
+			With remarkable determination, enthusiasm, and a strong willingness to learn, she immersed himself in the world of 3D modeling and video game development. 
+			Through his hard work, dedication, and perseverance, I am confident that she will eventually achieve every goal she sets for himself.
+			
+			Projects & Contributions:
+
+- Dual Force: Level design and 3d modelling.
+
+- Under Water Base: 3d modelling.
+
+- FCB: Level design, 3d modelling.</p>
+        </div>
+    </article>
+	
+	<!-- GABOR -->
+    <article class="person">
+        <div class="photo-wrap">
+            <img src="gabi.jpg" alt="Gábor">
+            
+        </div>
+
+        <div class="content">
+            <span class="field-label">Name</span>
+            <h3 class="name">Gábor Rendvai</h3>
+
+            <span class="field-label">Title / Position</span>
+            <p class="title">Game Designer</p>
+
+            <span class="field-label work-label">Work &amp; Contributions</span>
+            <p class="work">He joined the team as its fourth member, bringing fresh ideas and creativity to the project. With great enthusiasm, determination, and a strong willingness 
+			to learn, he immersed himself in the world of video game development. His dedication, hard work, and perseverance will undoubtedly help him achieve every goal he sets for himself.
+			
+			Projects & Contributions:
+
+- Dual Force: Level design and mechanik Ideas.
+
+- Under Water Base: Quest and Story.
+
+- FCB: Level design, level and mechanik ideas.</p>
+        </div>
+    </article>
+	
+	<!-- LEVENTE -->
+    <article class="person">
+        <div class="photo-wrap">
+            <img src="Levi.jpg" alt="Levente">
+        </div>
+
+        <div class="content">
+            <span class="field-label">Name</span>
+            <h3 class="name">Levente Doffkay</h3>
+
+            <span class="field-label">Title / Position</span>
+            <p class="title">3D modelling / Game Developer</p>
+
+            <span class="field-label work-label">Work &amp; Contributions</span>
+            <p class="work">He was the fifth member to join the team, taking on the role of 3D Artist. With great enthusiasm, 
+			determination, and dedication.His experience has been a great asset to our team, particularly in 3D modeling, integrating assets into the game, 
+			and importing various features and other elements. His technical knowledge and contribution play an important role in our development process.
+
+Projects & Contributions:
+
+- Dual Force: 3d Modelling.
+
+- Under Water Base: Level design and 3D modelling.
+
+- FCB: 3D modelling.</p>
+        </div>
+    </article>
+	
+	<!-- MANDY -->
+    <article class="person">
+        <div class="photo-wrap">
+            <img src="mandy 2.jpg" alt="Mandy">
+            
+        </div>
+
+        <div class="content">
+            <span class="field-label">Name</span>
+            <h3 class="name">Amanda Tauser</h3>
+
+            <span class="field-label">Title / Position</span>
+            <p class="title">3D modelling</p>
+
+            <span class="field-label work-label">Work &amp; Contributions</span>
+            <p class="work">He joined our team as its second apprentice, bringing enthusiasm, curiosity,
+and a strong desire to build a future in the video game industry. He saw game development as an opportunity to discover
+a new lifestyle and pursue the creative possibilities he had always dreamed of.
+
+Projects & Contributions:
+
+- Dual Force: Level design and level building.
+
+- Under Water Base: Level design and level building.
+
+- FCB: Level design, level building, and gameplay design ideas.</p>
+        </div>
+    </article>
+
+    <!-- MONIKA -->
+    <article class="person">
+        <div class="photo-wrap">
+            <img src="testkép2.jpg" alt="Moni">
+            
+        </div>
+
+        <div class="content">
+            <span class="field-label">Name</span>
+            <h3 class="name">Balázs Mónika</h3>
+
+            <span class="field-label">Title / Position</span>
+            <p class="title">Programmer / Game Developer</p>
+
+            <span class="field-label work-label">Work &amp; Contributions</span>
+            <p class="work">He joined our team as its second apprentice, bringing enthusiasm, curiosity,
+and a strong desire to build a future in the video game industry. He saw game development as an opportunity to discover
+a new lifestyle and pursue the creative possibilities he had always dreamed of.
+
+Projects & Contributions:
+
+- Dual Force: Level design and level building.
+
+- Under Water Base: Level design and level building.
+
+- FCB: Level design, level building, and gameplay design ideas.</p>
+        </div>
+    </article>
+
+    <!-- FERI -->
+    <article class="person">
+        <div class="photo-wrap">
+            <img src="testkép2.jpg" alt="Feri">
+            
+        </div>
+
+        <div class="content">
+            <span class="field-label">Name</span>
+            <h3 class="name">Ferenc Kölcsey</h3>
+
+            <span class="field-label">Title / Position</span>
+            <p class="title">Programmer / Game Developer</p>
+
+            <span class="field-label work-label">Work &amp; Contributions</span>
+            <p class="work">He was the first programmer to join our team, initially providing technical support and playing a key role in developing our multiplayer systems. Beyond programming, he is also talented in several other
+creative fields, including 3D modelling and music production. As one of our key technical specialists, he brings both technical expertise and artistic versatility to the team.
+
+Projects & Contributions:
+
+- Dual Force: Level design and level building.
+
+- Under Water Base: Level design and level building.
+
+- FCB: Level design, level building, and gameplay design ideas.
+
+- Mind Quest: Multiplayer Programming.</p>
+        </div>
+    </article>
+
+</section>
+</main>
+
+<footer>
+    ABOUT US · HOWLING BEAST ENTERTAINMENT
+</footer>
+
+</body>
+</html>
+
