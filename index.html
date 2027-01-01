@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>HOWLING BEAST ENTERTAINMENT</title>
+<link rel="icon" href="beast.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Segoe UI,Arial
+}
+
+body{
+    background:radial-gradient(circle at top,#2a1838,#0b0812);
+    color:#eee;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+}
+
+img,video{
+    max-width:100%;
+    display:block;
+}
+
+/* ================= NAV ================= */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(10,5,20,.85);
+    backdrop-filter:blur(6px);
+    z-index:1000;
+}
+
+.nav{
+    max-width:1200px;
+    margin:auto;
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* ================= LOGÓ ================= */
+.logo img{
+    width: 80px;
+    height: 80px;   
+    object-fit: contain;
+    display: block;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+/* ================= NAV LINKEK ================= */
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-links a{
+    font-weight:600;
+    opacity:.85;
+}
+
+.nav-links a:hover{
+    color:#ff3b3b;
+}
+
+.buy{
+    background:#c01919;
+    padding:8px 16px;
+    border-radius:20px;
+}
+
+/* ================= DROPDOWN ================= */
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    cursor: pointer;
+    font-weight: 600;
+    opacity: .85;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(10,5,20,.95);
+    min-width: 200px;
+    flex-direction: column;
+    border-radius: 8px;
+    padding: 10px 0;
+    z-index:1001;
+}
+
+.dropdown-content a {
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    color: #eee;
+}
+
+.dropdown-content a img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.dropdown-content a:hover {
+    background-color: rgba(255,59,59,.1);
+    color:#ff3b3b;
+}
+
+/* Dropdown láthatóvá tétele desktopon */
+.dropdown-content.show {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ================= HAMBURGER ================= */
+.hamburger{
+    display:none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.hamburger span{
+    display:block;
+    height:4px;
+    width:100%;
+    background:#fff;
+    border-radius:2px;
+}
+
+/* ================= HERO ================= */
+.hero{
+    min-height:100vh;
+    padding-top:90px;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+/* HERO VIDEO */
+.hero-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.35;
+    z-index:-1;
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    padding:120px 24px;
+}
+
+.hero h1{
+    font-size:92px;
+    letter-spacing:4px;
+}
+
+.hero-buttons a{
+    display:inline-block;
+    margin:10px;
+    padding:24px 38px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+.red{background:#c01919}
+.dark{background:#222}
+
+/* ================= ICON BUTTONS ================= */
+.icon-row{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    margin-top:40px;
+}
+
+.icon-btn{
+    width:86px;
+    height:86px;
+    border-radius:30%;
+    background:#c01919;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:#fff;
+}
+
+/* ================= SECTIONS ================= */
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:100px 24px;
+}
+
+.games-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:24px;
+    align-items:stretch;
+}
+
+.game-card{
+    min-width:0;
+    padding:22px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:22px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.game-logo{
+    width:100%;
+    aspect-ratio:1 / 1;
+    object-fit:contain;
+    padding:14px;
+    background:rgba(0,0,0,.28);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+}
+
+.game-card h2{
+    font-size:25px;
+    margin:0;
+}
+
+.game-description{
+    color:#d2cbd8;
+    line-height:1.6;
+    font-size:14px;
+    flex:1;
+    white-space:pre-line;
+}
+
+.game-actions{
+    display:flex;
+    gap:10px;
+    margin-top:8px;
+}
+
+.game-button{
+    flex:1;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    padding:12px 10px;
+    border:0;
+    border-radius:12px;
+    color:#fff;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    transition:background .2s ease,transform .2s ease;
+}
+
+.game-button:hover{
+    transform:translateY(-2px);
+}
+
+.game-button.active{
+    background:#c01919;
+}
+
+.game-button.inactive{
+    background:#555;
+    color:#ddd;
+}
+
+@media(max-width:1050px){
+    .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+@media(max-width:600px){
+    .games-grid{grid-template-columns:1fr;}
+}
+
+/* ================= CHARACTER ================= */
+.character{
+    background:linear-gradient(to right,#3D0000);
+}
+
+.character-inner{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.character img{
+    border-radius:20px;
+}
+
+/* ================= MEDIA ================= */
+.media-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:20px;
+}
+
+.media-grid img{
+    height:180px;
+    object-fit:cover;
+    border-radius:12px;
+    background:#222;
+}
+
+/* ================= DISCORD ================= */
+.discord{
+    background:radial-gradient(circle,#2b153f,#120815);
+    text-align:center;
+    padding:100px 24px;
+}
+
+.discord a{
+    display:inline-block;
+    margin:10px;
+    padding:16px 32px;
+    background:#750202;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#050307;
+    text-align:center;
+    padding:40px;
+    opacity:.6;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .feature,
+    .character-inner{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .nav-links{
+        position: absolute;
+		font-size:48px;
+        top: 70px;
+        right: 0;
+        background: rgba(10,5,20,.95);
+        width: 400px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 30px;
+        display: none;
+    }
+
+    .nav-links a{
+        margin-left: 0;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+
+    .nav-links.show{
+        display: flex;
+    }
+
+    .dropdown-content {
+        position: relative;
+        top: 0;
+        background: transparent;
+        padding: 0;
+        display: none;
+    }
+
+    .dropdown-content.show {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">
+            <img src="beast.png" alt="Dual Force">
+        </div>
+
+        <!-- Hamburger ikon mobilra -->
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Nav linkek -->
+        <div class="nav-links">
+            <a href="#">Home</a>
+			 
+
+            <!-- Games dropdown -->
+            <div class="dropdown">
+                <a href="#" class="dropbtn">Games ▾</a>
+                <div class="dropdown-content">
+                    <a href="https://store.steampowered.com/app/4271510/Dual_Force/"><img src="incon.png" alt="Game 1"> Dual Force</a>
+                    <a href="https://store.steampowered.com/app/2853710/Penalty/"><img src="penalty.png" alt="Game 2"> Penalty</a>
+					<a href=""><img src="logo.png" alt="Game 3"> Mind Quest</a>
+					<a href="https://redno1.itch.io/superinfo"><img src="super.png" alt="Game 3"> Super info</a>
+					<a href="https://store.steampowered.com/app/4834710/FootBall_Card_Battle/"><img src="game-logo" alt="Game 3"> FCB</a>
+                </div>
+            </div>
+			
+			 <div class="dropdown">
+                <a href="#" class="dropbtn">Comics ▾</a>
+                <div class="dropdown-content">
+                    <a href="comic manadger.html"><img src="incon.png" alt="Game 1"> Dual Force</a>
+                </div>
+            </div>
+
+            <a href="https://buymeacoffee.com/howlingbeap">Support us</a>
+			<a href="about_us_static.html">Impressum</a>
+            <a href="https://store.steampowered.com/app/4271510/Dual_Force/" class="buy">Buy Now</a>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+   <video class="hero-video"
+       autoplay
+       muted
+       loop
+       playsinline
+       src="Penalty DEMO trailer.mp4">
+   </video>
+
+    <div class="hero-content">
+        <h1>WE MADE GAMES!</h1>
+
+        <div class="hero-buttons">
+            <a class="red" href="https://store.steampowered.com/app/4271510/Dual_Force/">TRY OUT!</a>
+        </div>
+<!-- HERO <a href="#" class="icon-btn"><img src="incon.png"></a> -->
+        <div class="icon-row">
+            
+        </div>
+    </div>
+</div>
+
+<section id="games">
+    <div class="games-grid">
+
+        <article class="game-card">
+            <img class="game-logo" src="incon.png" alt="Dual Force logo">
+            <h2>Dual Force</h2>
+            <p class="game-description">Heroes. One World. One Chance.
+
+Dual Force is a fast-paced 2D fantasy action-adventure game where two heroes stand together against a world slowly being consumed by darkness. Play solo or in local co-op, and rely on precise combat, quick reflexes, and constant progression to survive.
+
+Features:
+• Fast, arcade-style combat
+• Two playable heroes with unique abilities
+• Local co-op gameplay
+• Dark fantasy world and roguelike elements
+• Full controller support</p>
+            <div class="game-actions">
+                <a class="game-button" data-game-button="dualforce-game" href="https://store.steampowered.com/app/4271510/Dual_Force/">GAME</a>
+                <a class="game-button" data-game-button="dualforce-comic" href="comic manadger.html">COMIC</a>
+            </div>
+        </article>
+
+        <article class="game-card">
+            <img class="game-logo" src="penalty.png" alt="Penalty logo">
+            <h2>Penalty</h2>
+            <p class="game-description">Every Choice Has a Consequence.
+
+Penalty is a 2D open-world fantasy action RPG where the world does not simply react to your actions — it judges them. Explore a dangerous universe, fight powerful enemies, grow stronger, and shape your own path.
+
+Features:
+• 2D open-world RPG exploration
+• Action-focused combat with weapons and magic
+• Character progression and customization
+• Co-op and PvP multiplayer support
+• Consequence-driven gameplay</p>
+            <div class="game-actions">
+                <a class="game-button" data-game-button="penalty-game" href="https://store.steampowered.com/app/2853710/Penalty/">GAME</a>
+                <a class="game-button" data-game-button="penalty-comic" href="#">COMIC</a>
+            </div>
+        </article>
+
+        <article class="game-card">
+            <img class="game-logo" src="logo.png" alt="Mind Quest logo">
+            <h2>Mind Quest</h2>
+            <p class="game-description">Educational software – learning through logic and teamwork.
+
+An interactive educational experience built around logic puzzles and problem-solving challenges. Players develop critical thinking, creativity, and analytical skills while learning individually or cooperating in multiplayer tasks.
+
+Think logically. Solve challenges. Learn continuously. Succeed together!</p>
+            <div class="game-actions">
+                <a class="game-button" data-game-button="mindquest-game" href="#">GAME</a>
+                <a class="game-button" data-game-button="mindquest-comic" href="#">COMIC</a>
+            </div>
+        </article>
+
+        <article class="game-card">
+            <img class="game-logo" src="game-logo.png" alt="Football Card Battle logo">
+            <h2>Football Card Battle</h2>
+            <p class="game-description">Football meets card-based strategy.
+
+Two players compete in real time to score five goals before their opponent. Use cards to build tactics, strengthen your players, gain special abilities, and take control of the match.
+
+Smart strategy, perfect timing, and clever card usage decide who wins!</p>
+            <div class="game-actions">
+                <a class="game-button" data-game-button="fcb-game" href="https://store.steampowered.com/app/4834710/FootBall_Card_Battle/">GAME</a>
+                <a class="game-button" data-game-button="fcb-comic" href="#">COMIC</a>
+            </div>
+        </article>
+
+        <article class="game-card">
+            <img class="game-logo" src="super.png" alt="Super Info The Game logo">
+            <h2>Super Info The Game</h2>
+            <p class="game-description">SUPERINFO – NOTHING CAN STOP YOU!
+
+Deliver the newspaper to everyone, no matter what stands in your way. Travel across land, water, and air while overcoming cars, obstacles, dangerous terrain, and unexpected challenges.
+
+Deliver Superinfo. Overcome every obstacle. Get the newspaper to the people!</p>
+            <div class="game-actions">
+                <a class="game-button" data-game-button="superinfo-game" href="https://redno1.itch.io/superinfo">GAME</a>
+                <a class="game-button" data-game-button="superinfo-comic" href="#">COMIC</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<div class="character">
+<section class="character-inner">
+    <img src="én-új.png">
+    <div>
+        <h2>ABOUT US</h2>
+		<div class="hero-buttons">
+            <a class="red" href="about_us_static.html">Impressum</a>
+        </div>
+        <p>Every Choice Has a Consequence
+
+Howling Beast Entertainment is 
+not a massive team, but rather the
+ passionate workshop of a solo creator. 
+ As a solo developer, I have been walking 
+ the path of video game development for over a 
+ decade – from programming to art, from 2D and 3D 
+ animation to illustration, I have learned and built 
+ every part of the process on my own. For me, game development
+ is not just work, it is a calling. Every project I create aims 
+ to bring to life the worlds born from my imagination and to offer
+ players something truly unique and memorable.
+ Hand-drawn animations, custom combat systems, deep stories,
+ and the freedom to explore are all core elements of what I make.
+ Even though I work alone, my vision is always big: to create games that leave an impression, inspire, and provide 
+ unforgettable experiences. This journey has been full of challenges, but each obstacle has only strengthened my belief that creativity and
+ perseverance know no limits. To me, Howling Beast Entertainment is more than just a 
+ name – it is a promise to always give my very best, and to deliver works born from passion and honesty to the players.</p>
+    </div>
+</section>
+</div>
+
+<!-- Hamburger ikon mobilra -<section>
+    <h2 style="margin-bottom:40px">Official Media</h2>
+    <div class="media-grid">
+        <img src="incon.png">
+        <img src="incon.png">
+        <img src="incon.png">
+        <img src="incon.png">
+    </div>
+</section> -->
+
+<div class="discord">
+    <h2>Join and Support us</h2>
+   
+    <a href="https://buymeacoffee.com/howlingbeap">Buy me a Coffe</a>
+    <a href="https://x.com/Howlingbeastent">Join Twitter</a>
+    <a href="https://www.youtube.com/@HowlingBeastEntertainment">Join Youtube</a>
+	<a href="https://www.tiktok.com/@howling.beast.ent">TIKTOK</a>
+</div> -->
+
+<footer>
+    © 2026 Howling Beast Entertainment
+</footer>
+
+<script>
+// Gombok állapota:
+// true  = piros gomb
+// false = szürke gomb
+// Állítsd át az értékeket igény szerint.
+const gameButtonStates = {
+    "dualforce-game": true,
+    "dualforce-comic": true,
+
+    "penalty-game": true,
+    "penalty-comic": false,
+
+    "mindquest-game": false,
+    "mindquest-comic": false,
+
+    "fcb-game": true,
+    "fcb-comic": false,
+
+    "superinfo-game": true,
+    "superinfo-comic": false
+};
+
+function updateGameButtons(){
+    document.querySelectorAll("[data-game-button]").forEach(button => {
+        const buttonId = button.dataset.gameButton;
+        const isActive = gameButtonStates[buttonId] === true;
+
+        button.classList.toggle("active", isActive);
+        button.classList.toggle("inactive", !isActive);
+
+        // A kikapcsolt gomb szürke és nem kattintható.
+        if(!isActive){
+            button.setAttribute("aria-disabled", "true");
+            button.addEventListener("click", event => event.preventDefault());
+        }else{
+            button.removeAttribute("aria-disabled");
+        }
+    });
+}
+
+// Hamburger mobil menü
+function toggleMenu(){
+    const navLinks = document.querySelector('.nav-links');
+    navLinks.classList.toggle('show');
+}
+
+updateGameButtons();
+
+// Dropdown kattintás (desktop + mobil)
+document.querySelectorAll('.dropbtn').forEach(btn => {
+    btn.addEventListener('click', function(e){
+        e.preventDefault();
+        const dropdownContent = this.nextElementSibling;
+
+        // Bezárjuk a többi dropdown-t
+        document.querySelectorAll('.dropdown-content').forEach(dc => {
+            if(dc !== dropdownContent) dc.classList.remove('show');
+        });
+
+        // Toggle az aktuális
+        dropdownContent.classList.toggle('show');
+    });
+});
+
+// Kattintás máshova bezárja a dropdown-t
+document.addEventListener('click', function(e){
+    document.querySelectorAll('.dropdown-content').forEach(dc => {
+        if(!dc.parentElement.contains(e.target)){
+            dc.classList.remove('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
